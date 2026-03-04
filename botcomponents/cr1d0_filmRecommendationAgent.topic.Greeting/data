@@ -1,0 +1,60 @@
+kind: AdaptiveDialog
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent:
+    displayName: Greeting
+    includeInOnSelectIntent: false
+    triggerQueries:
+      - Good afternoon
+      - Good morning
+      - Hello
+      - Hey
+      - Hi
+
+  actions:
+    - kind: SendActivity
+      id: sendMessage_abmysR
+      activity:
+        text:
+          - Hello, how can I help you today?
+        speak:
+          - Hello, <break strength="medium" /> how can I help?
+
+    - kind: Question
+      id: question_S79A5y
+      interruptionPolicy:
+        allowInterruption: true
+
+      variable: init:Topic.Var1
+      prompt: Do yo wanna film recommendation?
+      entity:
+        kind: EmbeddedEntity
+        definition:
+          kind: ClosedListEntity
+          items:
+            - id: Yes
+              displayName: Yes
+
+            - id: No
+              displayName: No
+
+    - kind: ConditionGroup
+      id: conditionGroup_ZJCvyH
+      conditions:
+        - id: conditionItem_Vr6ucZ
+          condition: =Topic.Var1 = 'cr1d0_filmRecommendationAgent.topic.Greeting.main.question_S79A5y'.Yes
+          actions:
+            - kind: BeginDialog
+              id: kSS2VF
+              dialog: cr1d0_filmRecommendationAgent.topic.Askquestion
+
+        - id: conditionItem_PoX49I
+          condition: =Topic.Var1 = 'cr1d0_filmRecommendationAgent.topic.Greeting.main.question_S79A5y'.No
+          actions:
+            - kind: BeginDialog
+              id: RsmQfQ
+              dialog: cr1d0_filmRecommendationAgent.topic.Goodbye
+
+    - kind: CancelAllDialogs
+      id: cancelAllDialogs_01At22

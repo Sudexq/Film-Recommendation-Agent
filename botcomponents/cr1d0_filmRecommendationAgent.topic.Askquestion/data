@@ -1,0 +1,367 @@
+kind: AdaptiveDialog
+modelDescription: |-
+  This tool can handle queries like these: recommend a movie
+  give me a movie recommendation
+  what should I watch tonight?
+  movie suggestion
+  suggest a Netflix movie
+  help me find a movie
+  find me a film
+  I need something to watch
+  recommend a TV series
+  surprise me with a movie
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent:
+    triggerQueries:
+      - I have a question
+      - can I ask something
+      - ask a question
+      - I need to ask you
+      - may I ask a question
+      - question for you
+      - I'd like to ask something
+      - can you answer my question
+      - let me ask you something
+      - I want to ask
+
+  actions:
+    - kind: AdaptiveCardPrompt
+      id: 6BGhBK
+      card: |-
+        {
+          "type": "AdaptiveCard",
+          "$schema": "https://adaptivecards.io/schemas/adaptive-card.json",
+          "version": "1.5",
+          "body": [
+            {
+              "type": "TextBlock",
+              "text": "🎬 Film Preference Form",
+              "weight": "Bolder",
+              "size": "Large",
+              "wrap": true
+            },
+            {
+              "type": "TextBlock",
+              "text": "Tell me what you’re in the mood for, and I’ll recommend 3 great picks.",
+              "isSubtle": true,
+              "wrap": true,
+              "spacing": "Small"
+            },
+            {
+              "type": "TextBlock",
+              "text": "Genre",
+              "weight": "Bolder",
+              "wrap": true,
+              "spacing": "Medium"
+            },
+            {
+              "type": "Input.ChoiceSet",
+              "id": "genre",
+              "label": "What genre are you in the mood for?",
+              "style": "expanded",
+              "placeholder": "Select a genre",
+              "choices": [
+                {
+                  "title": "Comedy",
+                  "value": "Comedy"
+                },
+                {
+                  "title": "Action",
+                  "value": "Action"
+                },
+                {
+                  "title": "Drama",
+                  "value": "Drama"
+                },
+                {
+                  "title": "Romance",
+                  "value": "Romance"
+                },
+                {
+                  "title": "Horror",
+                  "value": "Horror"
+                },
+                {
+                  "title": "Sci‑Fi",
+                  "value": "Sci-Fi"
+                },
+                {
+                  "title": "Thriller",
+                  "value": "Thriller"
+                },
+                {
+                  "title": "Animation",
+                  "value": "Animation"
+                },
+                {
+                  "title": "Documentary",
+                  "value": "Documentary"
+                },
+                {
+                  "title": "No preference",
+                  "value": "No preference"
+                }
+              ]
+            },
+            {
+              "type": "TextBlock",
+              "text": "Platform",
+              "weight": "Bolder",
+              "wrap": true,
+              "spacing": "Medium"
+            },
+            {
+              "type": "Input.ChoiceSet",
+              "id": "platform",
+              "label": "Where would you prefer to watch?",
+              "style": "expanded",
+              "placeholder": "Choose a platform",
+              "choices": [
+                {
+                  "title": "Netflix",
+                  "value": "Netflix"
+                },
+                {
+                  "title": "Prime Video",
+                  "value": "Prime Video"
+                },
+                {
+                  "title": "Disney+",
+                  "value": "Disney+"
+                },
+                {
+                  "title": "HBO/Max",
+                  "value": "HBO/Max"
+                },
+                {
+                  "title": "Cinema",
+                  "value": "Cinema"
+                },
+                {
+                  "title": "YouTube",
+                  "value": "YouTube"
+                },
+                {
+                  "title": "No preference",
+                  "value": "No preference"
+                }
+              ]
+            },
+            {
+              "type": "TextBlock",
+              "text": "Mood",
+              "weight": "Bolder",
+              "wrap": true,
+              "spacing": "Medium"
+            },
+            {
+              "type": "Input.ChoiceSet",
+              "id": "mood",
+              "label": "What’s your mood right now?",
+              "style": "expanded",
+              "placeholder": "Pick a mood",
+              "choices": [
+                {
+                  "title": "Fun",
+                  "value": "Fun"
+                },
+                {
+                  "title": "Emotional",
+                  "value": "Emotional"
+                },
+                {
+                  "title": "Exciting",
+                  "value": "Exciting"
+                },
+                {
+                  "title": "Relaxing",
+                  "value": "Relaxing"
+                },
+                {
+                  "title": "Dark",
+                  "value": "Dark"
+                },
+                {
+                  "title": "Inspiring",
+                  "value": "Inspiring"
+                },
+                {
+                  "title": "Romantic",
+                  "value": "Romantic"
+                },
+                {
+                  "title": "No preference",
+                  "value": "No preference"
+                }
+              ]
+            },
+            {
+              "type": "TextBlock",
+              "text": "Duration",
+              "weight": "Bolder",
+              "wrap": true,
+              "spacing": "Medium"
+            },
+            {
+              "type": "Input.ChoiceSet",
+              "id": "duration",
+              "label": "Any duration preference?",
+              "style": "expanded",
+              "placeholder": "Select a duration",
+              "choices": [
+                {
+                  "title": "Short (< 100 min)",
+                  "value": "Short"
+                },
+                {
+                  "title": "Normal (100–130)",
+                  "value": "Normal"
+                },
+                {
+                  "title": "Long (> 130)",
+                  "value": "Long"
+                },
+                {
+                  "title": "No preference",
+                  "value": "No preference"
+                }
+              ]
+            },
+            {
+              "type": "TextBlock",
+              "text": "Release window",
+              "weight": "Bolder",
+              "wrap": true,
+              "spacing": "Medium"
+            },
+            {
+              "type": "Input.ChoiceSet",
+              "id": "releaseType",
+              "label": "New or classic?",
+              "style": "expanded",
+              "placeholder": "Choose release window",
+              "choices": [
+                {
+                  "title": "New",
+                  "value": "New"
+                },
+                {
+                  "title": "Classic",
+                  "value": "Classic"
+                },
+                {
+                  "title": "No preference",
+                  "value": "No preference"
+                }
+              ]
+            },
+            {
+              "type": "TextBlock",
+              "text": "Type",
+              "weight": "Bolder",
+              "wrap": true,
+              "spacing": "Medium"
+            },
+            {
+              "type": "Input.ChoiceSet",
+              "id": "typeChoice",
+              "label": "Would you like a movie or a TV series?",
+              "style": "expanded",
+              "placeholder": "Pick one",
+              "choices": [
+                {
+                  "title": "Movie",
+                  "value": "Movie"
+                },
+                {
+                  "title": "TV series",
+                  "value": "TV series"
+                },
+                {
+                  "title": "No preference",
+                  "value": "No preference"
+                }
+              ]
+            },
+            {
+              "type": "TextBlock",
+              "text": "Any other notes? (optional)",
+              "wrap": true,
+              "spacing": "Medium"
+            },
+            {
+              "type": "Input.Text",
+              "id": "notes",
+              "isMultiline": true,
+              "placeholder": "e.g., no horror, based on a true story, family-friendly, etc."
+            }
+          ],
+          "actions": [
+            {
+              "type": "Action.Submit",
+              "title": "🎯 Get recommendations",
+              "data": {
+                "action": "recommend"
+              }
+            },
+            {
+              "type": "Action.Submit",
+              "title": "🧹 Start over",
+              "data": {
+                "action": "restart"
+              }
+            }
+          ]
+        }
+      output:
+        binding:
+          action: Global.action
+          actionSubmitId: Global.actionSubmitId
+          duration: Global.duration
+          genre: Global.genre
+          mood: Global.mood
+          notes: Global.notes
+          platform: Global.platform
+          releaseType: Global.releaseType
+          typeChoice: Global.typeChoice
+
+      outputType:
+        properties:
+          action: String
+          actionSubmitId: String
+          duration: String
+          genre: String
+          mood: String
+          notes: String
+          platform: String
+          releaseType: String
+          typeChoice: String
+
+    - kind: SendActivity
+      id: SendActivity_rshxNy
+      activity: Perfect. I’ll use these preferences to tailor your list. One moment…
+
+    - kind: ConditionGroup
+      id: conditionGroup_oOruTy
+      conditions:
+        - id: conditionItem_7gjDHn
+          condition: =Global.action = "recommend"
+          actions:
+            - kind: BeginDialog
+              id: v7aW3X
+              dialog: cr1d0_filmRecommendationAgent.topic.Generativestep
+
+        - id: conditionItem_PawZxB
+          condition: =Global.action = "restart"
+          actions:
+            - kind: GotoAction
+              id: AotbAi
+              actionId: 6BGhBK
+
+    - kind: EndDialog
+      id: ZOmCSV
+
+inputType: {}
+outputType: {}

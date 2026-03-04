@@ -1,0 +1,11 @@
+<botcomponent schemaname="cr1d0_filmRecommendationAgent.topic.httpswwwdisneypluscom_TQTU6FEvE3uQ8zpIXExWd">
+  <componenttype>16</componenttype>
+  <description>This knowledge source searches information on the web found in https://www.disneyplus.com/ website</description>
+  <iscustomizable>0</iscustomizable>
+  <name>https://www.disneyplus.com/</name>
+  <parentbotid>
+    <schemaname>cr1d0_filmRecommendationAgent</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>

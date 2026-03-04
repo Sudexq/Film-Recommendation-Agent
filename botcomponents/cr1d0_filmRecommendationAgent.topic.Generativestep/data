@@ -1,0 +1,69 @@
+kind: AdaptiveDialog
+beginDialog:
+  kind: OnRedirect
+  id: main
+  actions:
+    - kind: SearchAndSummarizeContent
+      id: GcHwg3
+      autoSend: false
+      variable: Global.filmOutput
+      userInput: "=Concatenate(\"genre: \", Global.genre, \"mood: \", Global.mood, \"platform: \", Global.platform, \"release type: \", Global.releaseType, \"duration: \", Global.duration,\"type choice: \", Global.typeChoice, \"notes: \", Global.notes)"
+      additionalInstructions: |-
+        Using the preferences below, recommend exactly 3 -typeChoice- items that best match.
+        Preferences (some may be empty):
+        - Genre: {Global.genre}
+        - Platform: {Global.platform}
+        - Mood: {Global.mood}
+        - Duration: {Global.duration}
+        - Release window: {Global.releaseType}
+        - Type: {Global.typeChoice}
+        Rules:
+        - If any field is “No preference” or empty, ignore it for filtering.
+        - Match tone to the mood if present (e.g., “fun” → light, upbeat).
+        - If Platform is known, prefer titles commonly available there (but do not invent exclusivity).
+        - If Duration is Short/Normal/Long, choose titles that roughly fit that runtime band.
+        - If Release window is New, prefer the last ~3–5 years; if Classic, prefer older than ~10 years.
+        - Never include adult content; keep content suitable for a general audience.
+        - Use the exact output template below for each item.
+        Output template (repeat 3 times):
+
+        🎬 **Title, Year** 
+
+        ⭐ Approx. rating: X.X/10 or - 
+
+        🎭 Genre: Genre list 
+
+        🎯 Why this fits: one sentence tied to user’s inputs 
+
+        📺 Where to watch: likely platform or “varies”
+      webBrowsing: true
+      fileSearchDataSource:
+        searchFilesMode:
+          kind: DoNotSearchFiles
+
+      knowledgeSources:
+        kind: SearchSpecificKnowledgeSources
+        knowledgeSources:
+          - cr1d0_filmRecommendationAgent.topic.httpswwwdisneypluscom_TQTU6FEvE3uQ8zpIXExWd
+          - cr1d0_filmRecommendationAgent.topic.httpswwwprimevideocom_9pee3h0BGPlTEmyzFLzUs
+          - cr1d0_filmRecommendationAgent.topic.httpswwwnetflixcom_NI_pZHT2Ma23DEs5wTzB3
+          - cr1d0_filmRecommendationAgent.topic.httpswwwrottentomatoescom_zxYOsWiJir5hW92WwhW0b
+          - cr1d0_filmRecommendationAgent.topic.httpswwwimdbcom_dBwZvz0Mi4ZTPY36xuirD
+
+      publicDataSource:
+        sites:
+          - "https://www.sinemalar.com/filmler"
+          - "https://www.beyazperde.com/filmler/vizyondakiler/sinema-sayisi/"
+          - "https://letterboxd.com/films/"
+          - "https://mubi.com/en/films?all_films=true"
+
+    - kind: SendActivity
+      id: sendActivity_eVyIhX
+      activity: "{Global.filmOutput}"
+
+    - kind: BeginDialog
+      id: 4fBeCg
+      dialog: cr1d0_filmRecommendationAgent.topic.StartOver
+
+inputType: {}
+outputType: {}

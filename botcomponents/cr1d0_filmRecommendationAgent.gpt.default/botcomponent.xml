@@ -1,0 +1,11 @@
+<botcomponent schemaname="cr1d0_filmRecommendationAgent.gpt.default">
+  <componenttype>15</componenttype>
+  <description>Helps users find personalized movie or series recommendations based on their preferences for genre, platform, mood, duration, and release date.</description>
+  <iscustomizable>0</iscustomizable>
+  <name>Film Recommendation Agent</name>
+  <parentbotid>
+    <schemaname>cr1d0_filmRecommendationAgent</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>
